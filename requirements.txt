@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+plotly
+streamlit
+requests
+tabula-py        # optional: for PDF table extraction (requires Java)
+openai           # optional: for LLM with OpenAI
+google-generative-ai  # optional: for Gemini (install if you want Gemini)
+google-generativeai
+python-dotenv
+langdetect
+unidecode
