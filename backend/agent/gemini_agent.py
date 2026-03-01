@@ -11,7 +11,7 @@ load_dotenv()
 DetectorFactory.seed = 0
 
 # TEMP KEY (hard-coded)
-API_KEY = "AIzaSyBFUpR-76--zGRDsDTftSeKxJdGEXqoTAE"
+API_KEY = "AIzaSyBJfur5KaWuC54twuW-r-SByO4YcCkFmjo"
 genai.configure(api_key=API_KEY)
 
 MODEL_NAME = "gemini-2.0-flash"

@@ -6,7 +6,10 @@ import json
 st.set_page_config(page_title="Analytix Adda", layout="wide")
 
 # ---- LOAD LOTTIE ----
-with open("animation.json","r", encoding="utf-8") as f:
+# ---- LOAD LOTTIE ----
+import os
+filepath = os.path.join(os.path.dirname(__file__), "animation.json")
+with open(filepath,"r", encoding="utf-8") as f:
     anim = json.load(f)
 
 # ---- CENTER TITLE ----

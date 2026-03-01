@@ -9,7 +9,7 @@ import pandas as pd
 import tempfile
 import uvicorn
 
-app = FastAPI(title="Custom Dashboard Generator API")
+app = FastAPI(title="Analytix Adda API")
 
 # CORS for Streamlit frontend local dev
 app.add_middleware(
@@ -96,12 +96,16 @@ async def agent_analyze(
     if file is not None:
         file_name = file.filename
         file_bytes = await file.read()
-    result = analyze_text_or_table(
-        user_input_text=text,
-        file_name=file_name,
-        file_bytes=file_bytes
-    )
-    return {"result": result}
+    try:
+        result = analyze_text_or_table(
+            user_input_text=text,
+            file_name=file_name,
+            file_bytes=file_bytes
+        )
+        return {"result": result}
+    except Exception as e:
+        import traceback
+        return {"error": str(e), "traceback": traceback.format_exc()}
 # ------------------------------------------------
 
 # If running backend directly
